@@ -83,7 +83,8 @@ class RosInterface(Node):
         )
 
         # Publishers
-        self.pub = self.create_publisher(Float64, '/sdv/velocity/throttle', 10)
+        self.pub_vel = self.create_publisher(Float64, '/sdv/velocity/throttle', 10)
+        self.pub_setpoint = self.create_publisher(Float64, '/sdv/steering/setpoint', 10)
 
         # State
         self.last_packets_scan_time = None
@@ -147,26 +148,44 @@ class RosInterface(Node):
     def set_steering_mode(self, mode: int):
 
         if mode == 1:
-            req = Uint8.Request()
-            req.data = mode
-            future = self.set_mode_client.call_async(req)
-            future.add_done_callback(
-                    lambda: self.set_mode_response(mode)
-                )
 
-            req2 = Empty.Request()
-            future2 = self.reset_encoder_client.call_async(req2)
-            future2.add_done_callback(self.reset_encoder_response)
-        elif mode == 0:
+            #set velocity to 0
+            msg = Float64()
+            msg.data = 0.0
+            self.pub_vel.publish(msg)
+
+
+            fut = self.reset_encoder_client.call_async(Empty.Request())
+            fut.add_done_callback(self._after_reset)
+        else:
+
+            #set velocity to 0
+            msg = Float64()
+            msg.data = 0.0
+            self.pub_vel.publish(msg)
 
             self.signals.disabled.emit(False)
 
             req = Uint8.Request()
-            req.data = mode
+            req.data = 0
             future = self.set_mode_client.call_async(req)
             future.add_done_callback(
                     lambda f: self.set_mode_response(f, mode)
                 )
+
+    def _after_reset(self, future):
+        self.reset_encoder_response(future)
+        # 2) wait for the IFM to finish "save" and resume 1A0 (~0.4 s measured)
+        self._auto_timer = self.create_timer(0.5, self._enable_auto)
+
+    def _enable_auto(self):
+        self._auto_timer.cancel()
+        self.destroy_timer(self._auto_timer)
+
+        req = Uint8.Request()
+        req.data = 1
+        self.set_mode_client.call_async(req).add_done_callback(lambda f: self.set_mode_response(1))
+
 
     def reset_encoder_response(self, future):
         try:
@@ -208,4 +227,4 @@ class RosInterface(Node):
     def change_velocity(self, index):
         msg = Float64()
         msg.data = float(self.THROTTLE_LEVELS[index])
-        self.pub.publish(msg)
+        self.pub_vel.publish(msg)
