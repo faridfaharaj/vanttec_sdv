@@ -219,6 +219,13 @@ cansend can0 013#04130C01
         send_frame(0x620, set_zero_msg);
         send_frame(0x620, store_params_msg);
         send_frame(0x000, reboot_encoder_msg);
+
+        // After the encoder is re-zeroed the wheel is, by definition, at 0:
+        // we overwrite the stale setpoint stored in the stepper board.
+        vanttec::CANMessage zero_sp_msg;
+        uint8_t base_msg_id = (STEER_MOTOR_ID & 0b11) << 6;
+        vanttec::packFloat(zero_sp_msg, base_msg_id | 0x01, 0.0);
+        send_frame(0x410, zero_sp_msg);
     }
 
     void set_mode(const std::shared_ptr<sdv_msgs::srv::Uint8::Request> request,
