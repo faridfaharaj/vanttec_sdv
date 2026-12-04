@@ -170,7 +170,7 @@ class RosInterface(Node):
             req.data = 0
             future = self.set_mode_client.call_async(req)
             future.add_done_callback(
-                    lambda f: self.set_mode_response(f, mode)
+                    lambda f: self.set_mode_response(f, 0)
                 )
 
     def _after_reset(self, future):
