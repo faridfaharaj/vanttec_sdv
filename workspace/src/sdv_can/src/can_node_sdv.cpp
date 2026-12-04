@@ -60,7 +60,7 @@ public:
                         throttle_ = 0.;
                     }
                     RCLCPP_ERROR(this->get_logger(), "%f", throttle_);
-                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*180)); // TODO: Change positive throttle canmsg to float too
+                    vanttec::packByte(throttle_msg, 0x05, (uint8_t)(throttle_*18)); // TODO: Change positive throttle canmsg to float too
                     send_frame(0x406, throttle_msg);
                 }
 
