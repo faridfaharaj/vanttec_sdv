@@ -7,71 +7,73 @@
 <div align="center">
 
 # 🚗 SDV_ROS2  
-**Official ROS2 software stack for the VANTTEC Self-Driving Vehicle (SDV)**
+### Official ROS2 software stack for VANTTEC's Self-Driving Vehicle (SDV)
 
-This repository contains all modules required to operate the VANTTEC autonomous vehicle,  
-including acceleration, steering, braking, lighting, LiDAR processing, IMU fusion,  
-localization, mapping, and path planning.
+This repository contains all modules required to operate VANTTEC's autonomous vehicle, 
+such as: acceleration, steering, braking, lighting, LIDAR processing, IMU fusion, localization, mapping, and path planning.
 
 ---
 
 ### 📘 Quick Navigation  
-[Getting Started](#getting-started) •  
-[Setup](#-setup) •  
-[Launching the System](#how-to-launch) •  
-[Sensors](#sensor-stack) •  
-[Mapping](#mapping-launchers) •  
-[Localization](#localization-launchers) •  
-[Path Planning](#path-planning-launchers) •  
-[SDV Control](#sdv-control) •  
-[CAN Communication](#can-communication) •  
+[Getting Started](#getting-started)
+[Setup](#-setup)
+[Launching the System](#how-to-launch)
+[Sensors](#sensor-stack)
+[Mapping](#mapping-launchers)
+[Localization](#localization-launchers)  
+[Path Planning](#path-planning-launchers) 
+[SDV Control](#sdv-control)
+[CAN Communication](#can-communication)
 [Recording Bags](#recording-bags) 
 
 </div>
 
----
+# Getting Started
+<div align="center">
+  
 
-## Getting Started
+<img width="200" height="354" alt="perrito-carro" src="https://github.com/user-attachments/assets/fa7e0570-3f69-478a-8a9b-4bd9b16eb9b4" />
 
-![Tutorial][tutorial]
 
-### **Requirements**
+
+</div>
+
+## **Requirements**
 - Linux distribution (Ubuntu 22.04 recommended)
 - ROS 2 Humble
 - At least **8 GB RAM**  with 12GB of swap recommended
 
-## 🔧 Setup
+# 🔧 Setup
 Run the environment setup script:
 ```sh
 source setup.sh --target local --sync
 ```
-### With Docker (recommend)
-Inisde of docker directory.
+## Docker (recommended)
+From the directory containing `docker-compose.yml`, run:
 
-#### Step 1: Build the Docker Image
+### Build Docker image
 
 ```bash
 sudo docker compose build
 ```
 
-#### Step 2: Start the Container
+### Start the container
 
 The `-d` flag ensures the container runs in detached mode (in the background).
 
 ```bash
 sudo docker compose up -d
 ```
+> [!WARNING]
+> If you encounter an `invalid subinterface vlan name` error, and you are not using LiDAR, open `docker-compose.yml` and comment out the entire `lidar_net` section.
 
-**Common error**:  *invalid subinterface vlan name* or similar, Just comment out all the lines inside Docker Compose, lidar_net: and its content, just apply on personal computers if you won't use the LiDAR.
-
-#### Step 3: Access the Container
+### Access the Container
 
 Use `zsh` to start a shell inside the container.
 
 ```bash
 docker exec -it sdv_container zsh
 ```
-#### Step 4: 📦 Install GitHub repositories & dependencies (colcon build)
 
 The repository is mounted inside the container at **`/workspace`**.
 
@@ -81,17 +83,21 @@ If you are not already in `/workspace`, run:
 cd /workspace
 ```
 
-Run the setup/build script:
+## 📦 Install GitHub repositories & dependencies (colcon build)
+
+On project's root:
 
 ```bash
 chmod +x setup.sh
 source setup.sh --target docker --shell zsh --sync
 ```
- **Note:** The argument sync is for update the repositories of navpilot (do git pull).
+> [!NOTE]
+> `--sync` argument is for updating navpilot repositories (do `git pull`).
 
+---
 
 ### Building Packages of ROS2
-If you need to compile everything from zero, list of all packages:
+list of all packages in case you need to compile everything from scratch:
 
 ```sh
 colcon build --packages-select pointcloud_rotation
@@ -114,7 +120,7 @@ colcon build --packages-select sdv_can
 colcon build --packages-select sdv_velocity
 colcon build --packages-select mrt_cmake_modules
 colcon build --packages-select polygon_msgs 
-colcon build --packages-selectp olygon_rviz_plugins 
+colcon build --packages-select polygon_rviz_plugins 
 colcon build --packages-select polygon_utils
 colcon build --packages-select obstacles_information_msgs
 colcon build --packages-select traffic_information_msgs
@@ -131,7 +137,7 @@ colcon build --packages-select path_planning_dynamic
 ```
 ## 📌 Related Framework
 
-This repository implement many software of this another repository:
+This repository implements a lot of software from the following repository:
 
 🔗 NavPilot Framework (Armando Genis, vanttec member)
 https://github.com/armando-genis/navpilot-framework
@@ -147,7 +153,7 @@ Inside of docker
 source launch.sh --shell zsh
 ```
 
-This script launches multiple modules via tmux, so each subsystem runs in its own terminal panel.
+This script launches multiple modules via tmux, so each subsystem runs on its own terminal panel.
 
 Some extras commands
 
@@ -174,13 +180,13 @@ ros2 launch navpilot-framework/src/path_planning/launch/planning_obstacles.launc
 ```
 ## SDV Control
 
-Launch the control node:
+Launch control node:
 ```sh
 ros2 launch sdv_control control_launch.py
 ```
 ## CAN Communication
 
-Start the CAN node:
+Start CAN node:
 
 ```sh
 ros2 run sdv_can sdv_can_node
@@ -207,8 +213,9 @@ rviz2 -d /workspace/src/localization_modules/launch/localization.rviz
 ros2 bag play vanttec_sdv_localization_20250623 -s mcap
 ```
 
-Read more about the official documentation [here][vanttec-documentation].
+---
+
+Read more about the official documentation [here][vanttec-documentation]
 
 
 [vanttec-documentation]: https://vanttec-documentation.readthedocs.io/
-[tutorial]: docs/perrito-carro.webp
