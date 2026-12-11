@@ -43,7 +43,7 @@ localization, mapping, and path planning.
 ## 🔧 Setup
 Run the environment setup script:
 ```sh
-source setup.sh --target local --sync
+source setup.sh --target local 
 ```
 ### With Docker (recommend)
 Inisde of docker directory.
@@ -85,7 +85,7 @@ Run the setup/build script:
 
 ```bash
 chmod +x setup.sh
-source setup.sh --target docker --shell zsh --sync
+source setup.sh --target docker --shell zsh 
 ```
  **Note:** The argument sync is for update the repositories of navpilot (do git pull).
 
@@ -160,17 +160,17 @@ ros2 launch sensors_launch lidar_imu.launch.py
 
 Initialize mapping processes:
 ```sh
-ros2 launch /workspace/src/mapping_modules/launcher/mapping.launch.py
+ros2 launch /workspace/src/deps/navpilot-framework/workspace/navpilot_ws/src/mapping_modules/launcher/mapping.launch.py
 ```
 ## Localization Launchers
 
 Run localization modules:
 ```sh
-ros2 launch /workspace/src/localization_modules/launch/localization.launch.py
+ros2 launch /workspace/src/deps/navpilot-framework/workspace/navpilot_ws/src/localization_modules/launch/localization.launch.py
 ```
 ## Path Planning Launchers
 ```sh
-ros2 launch navpilot-framework/src/path_planning/launch/planning_obstacles.launch.py
+ros2 launch /workspace/src/deps/navpilot-framework/workspace/navpilot_ws/src/path_planning/launch/planning_obstacles.launch.py
 ```
 ## SDV Control
 
@@ -202,7 +202,7 @@ ros2 bag record --storage mcap --all --output vanttec_sdv_localization_20250623
 ```
 Play Rosbag
 ```sh
-rviz2 -d /workspace/src/localization_modules/launch/localization.rviz
+rviz2 -d /workspace/src/deps/navpilot-framework/workspace/navpilot_ws/src/localization_modules/launch/localization.rviz
 
 ros2 bag play vanttec_sdv_localization_20250623 -s mcap
 ```

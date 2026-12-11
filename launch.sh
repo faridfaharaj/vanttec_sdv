@@ -63,7 +63,7 @@ tmux select-layout tiled
 
 # Pane 0: Start localization
 tmux select-pane -t 0
-tmux send-keys "ros2 launch src/localization_modules/launch/localization.launch.py" Enter
+tmux send-keys "ros2 launch src/deps/navpilot-framework/workspace/navpilot_ws/src/localization_modules/launch/localization.launch.py" Enter
 sleep 1
 
 # Pane 1: Launch ROS2 clustering
@@ -125,4 +125,3 @@ tmux -2 attach-session -t $session_name
 
 cd ..
 sudo ip link set down can2
-

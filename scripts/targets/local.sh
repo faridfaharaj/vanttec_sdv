@@ -1,10 +1,8 @@
 #!/bin/bash
 
 REPO_DIR="$1"
-SYNC="${2:-false}"  
 DEPS_DIR="$REPO_DIR"
 
-source "$REPO_DIR/scripts/lib/clone_deps.sh"
 source "$REPO_DIR/scripts/lib/install_tinyspline.sh"
 source "$REPO_DIR/scripts/lib/build_workspace.sh"
 
@@ -12,6 +10,9 @@ echo "=== Setup: Local ==="
 
 
 echo "[apt] Installing dependencies of system..."
+
+git -C "$REPO_DIR" submodule update --init
+
 #Fundamental libraries
 sudo apt update
 sudo apt install tmux
@@ -53,6 +54,6 @@ sudo apt-get install \
     ros-${ROS_DISTRO}-grid-map-ros\
     ros-${ROS_DISTRO}-cv-bridge
 
-clone_deps         "$DEPS_DIR" "$REPO_DIR" "$SYNC"
+git -C "$REPO_DIR" submodule update --init
 install_tinyspline "$REPO_DIR" "sudo"
 build_workspace "$REPO_DIR/workspace" "$SHELL_TYPE"

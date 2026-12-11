@@ -1,3 +1,23 @@
 [submodule "utils/OA-LICalib"]
 	path = utils/lidar_imu_calibration/OA-LICalib
 	url = https://github.com/leo-drive/OA-LICalib.git
+[submodule "workspace/src/deps/velodyne"]
+	path = workspace/src/deps/velodyne
+	url = https://github.com/ros-drivers/velodyne.git
+[submodule "workspace/src/deps/vectornav"]
+	path = workspace/src/deps/vectornav
+	url = https://github.com/dawonn/vectornav.git
+	branch = ros2
+[submodule "workspace/src/deps/LIO-SAM"]
+	path = workspace/src/deps/LIO-SAM
+	url = https://github.com/TixiaoShan/LIO-SAM.git
+	branch = ros2
+[submodule "workspace/src/deps/ndt_omp_ros2"]
+	path = workspace/src/deps/ndt_omp_ros2
+	url = https://github.com/rsasaki0109/ndt_omp_ros2
+[submodule "workspace/src/deps/mrt_cmake_modules"]
+	path = workspace/src/deps/mrt_cmake_modules
+	url = https://github.com/KIT-MRT/mrt_cmake_modules.git
+[submodule "workspace/src/deps/navpilot-framework"]
+	path = workspace/src/deps/navpilot-framework
+	url = https://github.com/armando-genis/navpilot-framework.git
