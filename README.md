@@ -15,16 +15,16 @@ such as: acceleration, steering, braking, lighting, LIDAR processing, IMU fusion
 ---
 
 ### 📘 Quick Navigation  
-[Getting Started](#getting-started)
-[Setup](#-setup)
-[Launching the System](#how-to-launch)
-[Sensors](#sensor-stack)
-[Mapping](#mapping-launchers)
-[Localization](#localization-launchers)  
-[Path Planning](#path-planning-launchers) 
-[SDV Control](#sdv-control)
-[CAN Communication](#can-communication)
-[Recording Bags](#recording-bags) 
+- [Getting Started](#getting-started)
+- [Setup](#-setup)
+- [Launching the System](#how-to-launch)
+- [Sensors](#sensor-stack)
+- [Mapping](#mapping-launchers)
+- [Localization](#localization-launchers)  
+- [Path Planning](#path-planning-launchers) 
+- [SDV Control](#sdv-control)
+- [CAN Communication](#can-communication)
+- [Recording Bags](#recording-bags) 
 
 </div>
 
